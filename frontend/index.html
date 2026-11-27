@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>SIMPEG Cloud - Sistem Informasi Kepegawaian</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f9; }
+    .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    input, select, button { padding: 8px; margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+    th { background: #1e3a8a; color: white; }
+    .btn-save { background: #16a34a; color: white; border: none; cursor: pointer; }
+    .btn-del { background: #dc2626; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sistem Informasi Kepegawaian (Cloud)</h2>
+
+    <h3>Tambah Pegawai Baru</h3>
+    <form id="formPegawai">
+      <input type="text" id="nip" placeholder="NIP (cth: PEG0051)" required>
+      <input type="text" id="nama" placeholder="Nama Lengkap" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="text" id="telepon" placeholder="No Telepon">
+      <input type="text" id="jabatan" placeholder="Jabatan" required>
+      <select id="dept">
+        <option value="1">Teknologi Informasi</option>
+        <option value="2">Sumber Daya Manusia</option>
+        <option value="3">Keuangan & Akuntansi</option>
+        <option value="4">Operasional</option>
+        <option value="5">Pemasaran</option>
+      </select>
+      <input type="date" id="tgl_masuk" required>
+      <input type="number" id="gaji" placeholder="Gaji Pokok" required>
+      <button type="submit" class="btn-save">Simpan Pegawai</button>
+    </form>
+
+    <h3>Daftar Pegawai (<span id="totalData">0</span> Data)</h3>
+    <input type="text" id="search" placeholder="Cari NIP, Nama, atau Jabatan..." onkeyup="loadPegawai()">
+
+    <table>
+      <thead>
+        <tr>
+          <th>NIP</th>
+          <th>Nama</th>
+          <th>Jabatan</th>
+          <th>Departemen</th>
+          <th>Status</th>
+          <th>Gaji Pokok</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelPegawai"></tbody>
+    </table>
+  </div>
+
+  <script>
+    async function loadPegawai() {
+      const q = document.getElementById('search').value;
+      const res = await fetch(`/api/pegawai?search=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      document.getElementById('totalData').innerText = data.length;
+      const tbody = document.getElementById('tabelPegawai');
+      tbody.innerHTML = data.map(p => `
+        <tr>
+          <td>${p.nip}</td>
+          <td>${p.nama_lengkap}</td>
+          <td>${p.jabatan}</td>
+          <td>${p.nama_dept || '-'}</td>
+          <td>${p.status_aktif}</td>
+          <td>Rp ${Number(p.gaji_pokok).toLocaleString('id-ID')}</td>
+          <td><button class="btn-del" onclick="hapusPegawai(${p.id})">Hapus</button></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('formPegawai').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/pegawai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nip: document.getElementById('nip').value,
+          nama_lengkap: document.getElementById('nama').value,
+          email: document.getElementById('email').value,
+          no_telepon: document.getElementById('telepon').value,
+          jabatan: document.getElementById('jabatan').value,
+          departemen_id: document.getElementById('dept').value,
+          tanggal_masuk: document.getElementById('tgl_masuk').value,
+          status_aktif: 'Aktif',
+          gaji_pokok: document.getElementById('gaji').value
+        })
+      });
+      e.target.reset();
+      loadPegawai();
+    });
+
+    async function hapusPegawai(id) {
+      if (!confirm('Hapus data pegawai ini?')) return;
+      await fetch(`/api/pegawai/${id}`, { method: 'DELETE' });
+      loadPegawai();
+    }
+
+    loadPegawai();
+  </script>
+</body>
+</html>
