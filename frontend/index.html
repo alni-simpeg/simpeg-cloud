@@ -2,168 +2,156 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>SIMPEG Cloud - Biru Langit</title>
+  <title>SIMPEG Cloud - Sistem Informasi Kepegawaian</title>
   <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #e0f2fe; color: #0c4a6e; display: flex; }
-    .sidebar { width: 230px; background: linear-gradient(180deg, #0284c7, #0369a1); color: #fff; min-height: 100vh; padding: 18px; box-shadow: 2px 0 8px rgba(2,132,199,0.2); }
-    .sidebar h2 { font-size: 19px; color: #ffffff; margin-bottom: 24px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 12px; }
-    .menu-btn { display: block; width: 100%; padding: 12px 14px; margin-bottom: 10px; background: rgba(255,255,255,0.12); color: #fff; border: none; text-align: left; cursor: pointer; border-radius: 8px; font-size: 14px; transition: 0.2s; }
-    .menu-btn.active, .menu-btn:hover { background: #38bdf8; color: #0c4a6e; font-weight: bold; }
-    .main { flex: 1; padding: 26px; }
-    .main h2 { color: #0369a1; margin-top: 0; }
-    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
-    .card { background: linear-gradient(135deg, #ffffff, #f0f9ff); padding: 18px; border-radius: 10px; border-top: 4px solid #0ea5e9; box-shadow: 0 3px 10px rgba(14,165,233,0.15); }
-    .card h4 { margin: 0 0 8px; font-size: 12px; color: #0284c7; }
-    .card b { font-size: 25px; color: #0c4a6e; }
-    .box { background: #ffffff; padding: 20px; border-radius: 10px; border: 1px solid #bae6fd; box-shadow: 0 3px 10px rgba(14,165,233,0.1); margin-bottom: 20px; }
-    .box h3 { margin-top: 0; color: #0284c7; border-bottom: 1px solid #e0f2fe; padding-bottom: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border-bottom: 1px solid #e0f2fe; padding: 10px 8px; text-align: left; font-size: 14px; }
-    th { background: #bae6fd; color: #0c4a6e; }
-    tr:hover { background: #f0f9ff; }
-    input, select { padding: 9px; margin: 4px; border: 1px solid #7dd3fc; border-radius: 6px; background: #f0f9ff; }
-    .btn { padding: 8px 14px; border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: bold; }
-    .btn-green { background: #0284c7; }
-    .btn-blue { background: #0ea5e9; font-size: 12px; }
-    .btn-red { background: #ef4444; font-size: 12px; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #e0f2fe; color: #0c4a6e; display: flex; }
+    .side { width: 220px; background: #0284c7; color: #fff; min-height: 100vh; padding: 16px; }
+    .side h2 { font-size: 18px; margin: 0 0 20px; border-bottom: 1px solid #38bdf8; padding-bottom: 10px; }
+    .nav { display: block; width: 100%; padding: 11px; margin-bottom: 8px; background: #0369a1; color: #fff; border: none; text-align: left; cursor: pointer; border-radius: 6px; }
+    .nav.on, .nav:hover { background: #7dd3fc; color: #0c4a6e; font-weight: bold; }
+    .main { flex: 1; padding: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .card { background: #fff; padding: 16px; border-radius: 8px; border-top: 4px solid #0ea5e9; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .card small { color: #0284c7; font-weight: bold; }
+    .card b { display: block; font-size: 22px; margin-top: 6px; }
+    .box { background: #fff; padding: 18px; border-radius: 8px; border: 1px solid #bae6fd; margin-bottom: 18px; }
+    .box h3 { margin: 0 0 12px; color: #0284c7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e0f2fe; padding: 8px; text-align: left; }
+    th { background: #bae6fd; }
+    input, select { padding: 8px; margin: 3px; border: 1px solid #7dd3fc; border-radius: 5px; }
+    .btn { padding: 7px 12px; border: none; border-radius: 5px; color: #fff; cursor: pointer; }
+    .b-sky { background: #0284c7; } .b-grn { background: #16a34a; } .b-red { background: #dc2626; }
+    @media print { .side, .no-print { display: none; } }
   </style>
 </head>
 <body>
-  <div class="sidebar">
+  <div class="side">
     <h2>SIMPEG CLOUD</h2>
-    <button id="btnDash" class="menu-btn active" onclick="showPage('dash')">Halaman Dashboard</button>
-    <button id="btnData" class="menu-btn" onclick="showPage('data')">Data Pegawai (CRUD)</button>
+    <button id="m0" class="nav on" onclick="tab(0)">Halaman Dashboard</button>
+    <button id="m1" class="nav" onclick="tab(1)">Data Pegawai (CRUD)</button>
+    <button id="m2" class="nav" onclick="tab(2)">Data Departemen</button>
+    <button id="m3" class="nav" onclick="tab(3)">Laporan & Export</button>
   </div>
-
   <div class="main">
-    <div id="pageDash">
+    <div id="p0">
       <h2>Halaman Dashboard</h2>
-      <div class="cards">
-        <div class="card"><h4>TOTAL PEGAWAI</h4><b id="tTotal">0</b></div>
-        <div class="card"><h4>PEGAWAI AKTIF</h4><b id="tAktif">0</b></div>
-        <div class="card"><h4>PEGAWAI CUTI</h4><b id="tCuti">0</b></div>
-        <div class="card"><h4>TOTAL GAJI / BULAN</h4><b id="tGaji">Rp 0</b></div>
+      <div class="grid">
+        <div class="card"><small>TOTAL PEGAWAI</small><b id="c0">0</b></div>
+        <div class="card"><small>PEGAWAI AKTIF</small><b id="c1">0</b></div>
+        <div class="card"><small>PEGAWAI CUTI</small><b id="c2">0</b></div>
+        <div class="card"><small>TOTAL GAJI / BULAN</small><b id="c3">Rp 0</b></div>
       </div>
-      <div class="box">
-        <h3>Distribusi Pegawai per Departemen</h3>
-        <div id="deptList">Memuat data departemen...</div>
-      </div>
-      <div class="box">
-        <h3>5 Pegawai Terbaru Terdaftar</h3>
-        <table>
-          <thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead>
-          <tbody id="tbBaru"></tbody>
-        </table>
+      <div class="box"><h3>5 Pegawai Terbaru Terdaftar</h3>
+        <table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead><tbody id="tNew"></tbody></table>
       </div>
     </div>
 
-    <div id="pageData" style="display:none;">
-      <h2>Manajemen Data Pegawai</h2>
-      <div class="box">
-        <h3>Tambah Pegawai Baru</h3>
+    <div id="p1" style="display:none">
+      <h2>Data Pegawai (CRUD)</h2>
+      <div class="box"><h3>Tambah Pegawai Baru</h3>
         <form id="fAdd">
           <input id="nip" placeholder="NIP (PEG0051)" required>
           <input id="nama" placeholder="Nama Lengkap" required>
           <input id="email" type="email" placeholder="Email" required>
           <input id="telp" placeholder="No Telepon">
           <input id="jab" placeholder="Jabatan" required>
-          <select id="dept">
-            <option value="1">Teknologi Informasi</option>
-            <option value="2">Sumber Daya Manusia</option>
-            <option value="3">Keuangan & Akuntansi</option>
-            <option value="4">Operasional</option>
-            <option value="5">Pemasaran</option>
-          </select>
+          <select id="dept"><option value="1">Teknologi Informasi</option><option value="2">Sumber Daya Manusia</option><option value="3">Keuangan & Akuntansi</option><option value="4">Operasional</option><option value="5">Pemasaran</option></select>
           <input id="tgl" type="date" required>
           <input id="gaji" type="number" placeholder="Gaji Pokok" required>
-          <button type="submit" class="btn btn-green">+ Simpan</button>
+          <button type="submit" class="btn b-sky">+ Simpan</button>
         </form>
       </div>
+      <div class="box"><h3>Daftar Seluruh Pegawai</h3>
+        <input id="q" placeholder="Cari NIP / Nama / Jabatan..." onkeyup="load()">
+        <table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th><th>Aksi</th></tr></thead><tbody id="tAll"></tbody></table>
+      </div>
+    </div>
+
+    <div id="p2" style="display:none">
+      <h2>Data Departemen</h2>
+      <div class="box"><h3>Rekap Pegawai & Anggaran per Departemen</h3>
+        <table><thead><tr><th>Departemen</th><th>Jumlah Pegawai</th><th>Aktif</th><th>Total Gaji</th></tr></thead><tbody id="tDept"></tbody></table>
+      </div>
+    </div>
+
+    <div id="p3" style="display:none">
+      <h2>Laporan & Export Data</h2>
       <div class="box">
-        <h3>Daftar Seluruh Pegawai</h3>
-        <input id="cari" placeholder="Cari NIP / Nama / Jabatan..." onkeyup="load()" style="width:300px;">
-        <table>
-          <thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th><th>Aksi</th></tr></thead>
-          <tbody id="tbAll"></tbody>
-        </table>
+        <div class="no-print">
+          <select id="fSt" onchange="lap()"><option value="">Semua Status</option><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select>
+          <button class="btn b-sky" onclick="window.print()">Cetak PDF</button>
+          <button class="btn b-grn" onclick="csv()">Download CSV</button>
+        </div>
+        <table><thead><tr><th>NIP</th><th>Nama</th><th>Email</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th></tr></thead><tbody id="tLap"></tbody></table>
       </div>
     </div>
   </div>
 
   <script>
-    function showPage(p) {
-      document.getElementById('pageDash').style.display = p === 'dash' ? 'block' : 'none';
-      document.getElementById('pageData').style.display = p === 'data' ? 'block' : 'none';
-      document.getElementById('btnDash').className = p === 'dash' ? 'menu-btn active' : 'menu-btn';
-      document.getElementById('btnData').className = p === 'data' ? 'menu-btn active' : 'menu-btn';
+    var db = [];
+    function tab(n) {
+      for (var i = 0; i < 4; i++) {
+        document.getElementById('p' + i).style.display = i === n ? 'block' : 'none';
+        document.getElementById('m' + i).className = i === n ? 'nav on' : 'nav';
+      }
     }
-
     async function load() {
-      var q = document.getElementById('cari').value;
-      var res = await fetch('/api/pegawai?search=' + encodeURIComponent(q));
-      var data = await res.json();
-
-      if (!q) {
-        var aktif = 0, cuti = 0, gaji = 0, dMap = {};
-        for (var i = 0; i < data.length; i++) {
-          if (data[i].status_aktif === 'Aktif') aktif++; else cuti++;
-          gaji += Number(data[i].gaji_pokok || 0);
-          var dn = data[i].nama_dept || 'Lainnya';
-          dMap[dn] = (dMap[dn] || 0) + 1;
-        }
-        document.getElementById('tTotal').innerText = data.length;
-        document.getElementById('tAktif').innerText = aktif;
-        document.getElementById('tCuti').innerText = cuti;
-        document.getElementById('tGaji').innerText = 'Rp ' + gaji.toLocaleString('id-ID');
-
-        var dHtml = '';
-        for (var k in dMap) dHtml += '<p><b>' + k + '</b>: ' + dMap[k] + ' Pegawai</p>';
-        document.getElementById('deptList').innerHTML = dHtml;
-
-        var bHtml = '', last5 = data.slice(-5).reverse();
-        for (var j = 0; j < last5.length; j++) {
-          bHtml += '<tr><td>' + last5[j].nip + '</td><td>' + last5[j].nama_lengkap + '</td><td>' + last5[j].jabatan + '</td><td>' + (last5[j].nama_dept || '-') + '</td><td>' + last5[j].status_aktif + '</td></tr>';
-        }
-        document.getElementById('tbBaru').innerHTML = bHtml;
+      var s = document.getElementById('q').value;
+      var r = await fetch('/api/pegawai?search=' + encodeURIComponent(s));
+      var d = await r.json();
+      if (!s) {
+        db = d;
+        var akt = 0, cut = 0, gj = 0, dm = {};
+        d.forEach(function(x) {
+          x.status_aktif === 'Aktif' ? akt++ : cut++;
+          var g = Number(x.gaji_pokok || 0); gj += g;
+          var k = x.nama_dept || 'Lainnya';
+          if (!dm[k]) dm[k] = { j: 0, a: 0, g: 0 };
+          dm[k].j++; if (x.status_aktif === 'Aktif') dm[k].a++; dm[k].g += g;
+        });
+        document.getElementById('c0').innerText = d.length;
+        document.getElementById('c1').innerText = akt;
+        document.getElementById('c2').innerText = cut;
+        document.getElementById('c3').innerText = 'Rp ' + gj.toLocaleString('id-ID');
+        document.getElementById('tNew').innerHTML = d.slice(-5).reverse().map(function(x) {
+          return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td></tr>';
+        }).join('');
+        var dh = '';
+        for (var k in dm) dh += '<tr><td><b>'+k+'</b></td><td>'+dm[k].j+'</td><td>'+dm[k].a+'</td><td>Rp '+dm[k].g.toLocaleString('id-ID')+'</td></tr>';
+        document.getElementById('tDept').innerHTML = dh;
+        lap();
       }
-
-      var aHtml = '';
-      for (var m = 0; m < data.length; m++) {
-        var x = data[m];
-        aHtml += '<tr><td>' + x.nip + '</td><td>' + x.nama_lengkap + '</td><td>' + x.jabatan + '</td><td>' + (x.nama_dept || '-') + '</td><td>' + x.status_aktif + '</td><td>Rp ' + Number(x.gaji_pokok).toLocaleString('id-ID') + '</td><td><button class="btn btn-blue" onclick="editSt(' + x.id + ',\'' + x.nama_lengkap + '\',\'' + x.jabatan + '\',' + x.departemen_id + ',\'' + x.status_aktif + '\',' + x.gaji_pokok + ')">Ubah Status</button> <button class="btn btn-red" onclick="del(' + x.id + ')">Hapus</button></td></tr>';
-      }
-      document.getElementById('tbAll').innerHTML = aHtml;
+      document.getElementById('tAll').innerHTML = d.map(function(x) {
+        return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td><td><button class="btn b-sky" onclick="upd('+x.id+',\''+x.nama_lengkap+'\',\''+x.jabatan+'\','+x.departemen_id+',\''+x.status_aktif+'\','+x.gaji_pokok+')">Status</button> <button class="btn b-red" onclick="del('+x.id+')">Hapus</button></td></tr>';
+      }).join('');
     }
-
+    function lap() {
+      var st = document.getElementById('fSt').value;
+      document.getElementById('tLap').innerHTML = db.filter(function(x) { return !st || x.status_aktif === st; }).map(function(x) {
+        return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.email+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td></tr>';
+      }).join('');
+    }
+    function csv() {
+      var t = 'NIP,Nama,Email,Jabatan,Departemen,Status,Gaji\n' + db.map(function(x) {
+        return [x.nip, '"'+x.nama_lengkap+'"', x.email, '"'+x.jabatan+'"', '"'+(x.nama_dept||'-')+'"', x.status_aktif, x.gaji_pokok].join(',');
+      }).join('\n');
+      var a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(t); a.download = 'Laporan_Pegawai.csv'; a.click();
+    }
     document.getElementById('fAdd').onsubmit = async function(e) {
       e.preventDefault();
-      await fetch('/api/pegawai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nip: document.getElementById('nip').value, nama_lengkap: document.getElementById('nama').value,
-          email: document.getElementById('email').value, no_telepon: document.getElementById('telp').value,
-          jabatan: document.getElementById('jab').value, departemen_id: document.getElementById('dept').value,
-          tanggal_masuk: document.getElementById('tgl').value, status_aktif: 'Aktif', gaji_pokok: document.getElementById('gaji').value
-        })
-      });
-      e.target.reset();
-      load();
+      await fetch('/api/pegawai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        nip: document.getElementById('nip').value, nama_lengkap: document.getElementById('nama').value, email: document.getElementById('email').value,
+        no_telepon: document.getElementById('telp').value, jabatan: document.getElementById('jab').value, departemen_id: document.getElementById('dept').value,
+        tanggal_masuk: document.getElementById('tgl').value, status_aktif: 'Aktif', gaji_pokok: document.getElementById('gaji').value
+      })});
+      e.target.reset(); load();
     };
-
-    async function editSt(id, nm, jb, dp, st, gj) {
-      await fetch('/api/pegawai/' + id, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nama_lengkap: nm, jabatan: jb, departemen_id: dp, status_aktif: st === 'Aktif' ? 'Cuti' : 'Aktif', gaji_pokok: gj })
-      });
+    async function upd(id, n, j, dp, st, g) {
+      await fetch('/api/pegawai/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nama_lengkap: n, jabatan: j, departemen_id: dp, status_aktif: st === 'Aktif' ? 'Cuti' : 'Aktif', gaji_pokok: g })});
       load();
     }
-
-    async function del(id) {
-      if (confirm('Hapus data?')) { await fetch('/api/pegawai/' + id, { method: 'DELETE' }); load(); }
-    }
-
+    async function del(id) { if (confirm('Hapus data?')) { await fetch('/api/pegawai/' + id, { method: 'DELETE' }); load(); } }
     load();
   </script>
 </body>
