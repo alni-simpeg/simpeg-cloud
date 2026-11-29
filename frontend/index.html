@@ -2,167 +2,166 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIMPEG Cloud - Sistem Informasi Kepegawaian</title>
+  <title>SIMPEG Cloud</title>
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f1f5f9; color: #1e293b; display: flex; min-height: 100vh; }
-    .sidebar { width: 240px; background: #0f172a; color: white; display: flex; flex-direction: column; flex-shrink: 0; }
-    .sidebar-header { padding: 20px; background: #1e3a8a; font-weight: bold; font-size: 18px; border-bottom: 1px solid #334155; }
-    .sidebar-header small { display: block; font-size: 12px; font-weight: normal; color: #93c5fd; margin-top: 4px; }
-    .menu { list-style: none; padding: 12px 0; margin: 0; }
-    .menu li { padding: 14px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #cbd5e1; }
-    .menu li:hover, .menu li.active { background: #2563eb; color: white; font-weight: 600; }
-    .main { flex: 1; display: flex; flex-direction: column; }
-    .topbar { background: white; padding: 16px 28px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-    .topbar h2 { margin: 0; font-size: 20px; color: #0f172a; }
-    .badge-cloud { background: #dcfce7; color: #166534; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    .content { padding: 24px 28px; max-width: 1200px; width: 100%; }
-    .page { display: none; }
-    .page.active { display: block; }
-    .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .card-stat { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border-left: 5px solid #2563eb; }
-    .card-stat.green { border-left-color: #16a34a; }
-    .card-stat.orange { border-left-color: #ea580c; }
-    .card-stat.purple { border-left-color: #7c3aed; }
-    .card-stat h4 { margin: 0 0 8px 0; font-size: 13px; color: #64748b; text-transform: uppercase; }
-    .card-stat .value { font-size: 26px; font-weight: bold; color: #0f172a; }
-    .panel { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
-    .panel h3 { margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; font-size: 17px; }
-    .dept-row { margin-bottom: 14px; }
-    .dept-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; font-weight: 500; }
-    .progress-bg { background: #e2e8f0; height: 10px; border-radius: 6px; overflow: hidden; }
-    .progress-fill { background: #2563eb; height: 100%; border-radius: 6px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-    input, select, button { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-    .btn-save { background: #16a34a; color: white; border: none; font-weight: bold; cursor: pointer; }
-    .btn-del { background: #dc2626; color: white; border: none; padding: 6px 10px; cursor: pointer; font-size: 12px; }
-    .btn-edit { background: #0284c7; color: white; border: none; padding: 6px 10px; cursor: pointer; font-size: 12px; margin-right: 4px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-    .toolbar input { width: 300px; }
-    table { width: 100%; border-collapse: collapse; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f1f5f9; display: flex; }
+    .sidebar { width: 220px; background: #0f172a; color: #fff; min-height: 100vh; padding: 15px; }
+    .sidebar h2 { font-size: 18px; color: #60a5fa; margin-bottom: 20px; }
+    .menu-btn { display: block; width: 100%; padding: 12px; margin-bottom: 8px; background: #1e293b; color: #fff; border: none; text-align: left; cursor: pointer; border-radius: 6px; font-size: 14px; }
+    .menu-btn.active, .menu-btn:hover { background: #2563eb; font-weight: bold; }
+    .main { flex: 1; padding: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px; }
+    .card { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    .card h4 { margin: 0 0 8px; font-size: 12px; color: #64748b; }
+    .card b { font-size: 24px; color: #0f172a; }
+    .box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; font-size: 14px; }
-    th { background: #f8fafc; color: #334155; font-weight: 600; }
-    .badge { padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
-    .badge-aktif { background: #dcfce7; color: #166534; }
-    .badge-cuti { background: #ffedd5; color: #9a3412; }
+    th { background: #f8fafc; }
+    input, select { padding: 8px; margin: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .btn { padding: 8px 14px; border: none; border-radius: 4px; color: #fff; cursor: pointer; }
+    .btn-green { background: #16a34a; }
+    .btn-blue { background: #0284c7; font-size: 12px; }
+    .btn-red { background: #dc2626; font-size: 12px; }
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="sidebar-header">SIMPEG CLOUD<small>Sistem Informasi Kepegawaian</small></div>
-    <ul class="menu">
-      <li id="nav-dashboard" class="active" onclick="bukaHalaman('dashboard')">📊 Halaman Dashboard</li>
-      <li id="nav-pegawai" onclick="bukaHalaman('pegawai')">👥 Data Pegawai (CRUD)</li>
-    </ul>
-  </aside>
+  <div class="sidebar">
+    <h2>SIMPEG CLOUD</h2>
+    <button id="btnDash" class="menu-btn active" onclick="showPage('dash')">Halaman Dashboard</button>
+    <button id="btnData" class="menu-btn" onclick="showPage('data')">Data Pegawai (CRUD)</button>
+  </div>
 
   <div class="main">
-    <div class="topbar">
-      <h2 id="pageTitle">Halaman Dashboard</h2>
-      <span class="badge-cloud">● Cloud Online • Neon PostgreSQL</span>
+    <div id="pageDash">
+      <h2>Halaman Dashboard</h2>
+      <div class="cards">
+        <div class="card"><h4>TOTAL PEGAWAI</h4><b id="tTotal">0</b></div>
+        <div class="card"><h4>PEGAWAI AKTIF</h4><b id="tAktif">0</b></div>
+        <div class="card"><h4>PEGAWAI CUTI</h4><b id="tCuti">0</b></div>
+        <div class="card"><h4>TOTAL GAJI / BULAN</h4><b id="tGaji">Rp 0</b></div>
+      </div>
+      <div class="box">
+        <h3>Distribusi Pegawai per Departemen</h3>
+        <div id="deptList">Memuat...</div>
+      </div>
+      <div class="box">
+        <h3>5 Pegawai Terbaru Terdaftar</h3>
+        <table>
+          <thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead>
+          <tbody id="tbBaru"></tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="content">
-      <div id="page-dashboard" class="page active">
-        <div class="dashboard-grid">
-          <div class="card-stat"><h4>Total Pegawai</h4><div class="value" id="statTotal">0</div></div>
-          <div class="card-stat green"><h4>Pegawai Aktif</h4><div class="value" id="statAktif">0</div></div>
-          <div class="card-stat orange"><h4>Pegawai Cuti</h4><div class="value" id="statCuti">0</div></div>
-          <div class="card-stat purple"><h4>Total Gaji / Bulan</h4><div class="value" id="statGaji">Rp 0</div></div>
-        </div>
-        <div class="panel">
-          <h3>Distribusi Pegawai per Departemen</h3>
-          <div id="rekapDepartemen">Memuat statistik departemen...</div>
-        </div>
-        <div class="panel">
-          <h3>5 Pegawai Terbaru Terdaftar</h3>
-          <table>
-            <thead><tr><th>NIP</th><th>Nama Lengkap</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead>
-            <tbody id="tabelTerbaru"></tbody>
-          </table>
-        </div>
+    <div id="pageData" style="display:none;">
+      <h2>Manajemen Data Pegawai</h2>
+      <div class="box">
+        <h3>Tambah Pegawai Baru</h3>
+        <form id="fAdd">
+          <input id="nip" placeholder="NIP (PEG0051)" required>
+          <input id="nama" placeholder="Nama Lengkap" required>
+          <input id="email" type="email" placeholder="Email" required>
+          <input id="telp" placeholder="No Telepon">
+          <input id="jab" placeholder="Jabatan" required>
+          <select id="dept">
+            <option value="1">Teknologi Informasi</option>
+            <option value="2">Sumber Daya Manusia</option>
+            <option value="3">Keuangan & Akuntansi</option>
+            <option value="4">Operasional</option>
+            <option value="5">Pemasaran</option>
+          </select>
+          <input id="tgl" type="date" required>
+          <input id="gaji" type="number" placeholder="Gaji Pokok" required>
+          <button type="submit" class="btn btn-green">+ Simpan</button>
+        </form>
       </div>
-
-      <div id="page-pegawai" class="page">
-        <div class="panel">
-          <h3>Tambah Pegawai Baru</h3>
-          <form id="formPegawai" class="form-grid">
-            <input type="text" id="nip" placeholder="NIP (cth: PEG0051)" required>
-            <input type="text" id="nama" placeholder="Nama Lengkap" required>
-            <input type="email" id="email" placeholder="Email" required>
-            <input type="text" id="telepon" placeholder="No Telepon">
-            <input type="text" id="jabatan" placeholder="Jabatan" required>
-            <select id="dept">
-              <option value="1">Teknologi Informasi</option>
-              <option value="2">Sumber Daya Manusia</option>
-              <option value="3">Keuangan & Akuntansi</option>
-              <option value="4">Operasional</option>
-              <option value="5">Pemasaran</option>
-            </select>
-            <input type="date" id="tgl_masuk" required>
-            <input type="number" id="gaji" placeholder="Gaji Pokok (Rp)" required>
-            <button type="submit" class="btn-save">+ Simpan Data</button>
-          </form>
-        </div>
-
-        <div class="panel">
-          <div class="toolbar">
-            <h3 style="border:none; margin:0; padding:0;">Daftar Seluruh Pegawai</h3>
-            <input type="text" id="search" placeholder="Cari NIP, Nama, atau Jabatan..." onkeyup="loadPegawai()">
-          </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>NIP</th><th>Nama Lengkap</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji Pokok</th><th>Aksi</th></tr></thead>
-              <tbody id="tabelPegawai"></tbody>
-            </table>
-          </div>
-        </div>
+      <div class="box">
+        <h3>Daftar Seluruh Pegawai</h3>
+        <input id="cari" placeholder="Cari NIP / Nama / Jabatan..." onkeyup="load()" style="width:300px;">
+        <table>
+          <thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th><th>Aksi</th></tr></thead>
+          <tbody id="tbAll"></tbody>
+        </table>
       </div>
     </div>
   </div>
 
   <script>
-    function bukaHalaman(nama) {
-      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
-      document.querySelectorAll('.menu li').forEach(function(m) { m.classList.remove('active'); });
-      document.getElementById('page-' + nama).classList.add('active');
-      document.getElementById('nav-' + nama).classList.add('active');
-      document.getElementById('pageTitle').innerText = nama === 'dashboard' ? 'Halaman Dashboard' : 'Manajemen Data Pegawai';
+    function showPage(p) {
+      document.getElementById('pageDash').style.display = p === 'dash' ? 'block' : 'none';
+      document.getElementById('pageData').style.display = p === 'data' ? 'block' : 'none';
+      document.getElementById('btnDash').className = p === 'dash' ? 'menu-btn active' : 'menu-btn';
+      document.getElementById('btnData').className = p === 'data' ? 'menu-btn active' : 'menu-btn';
     }
 
-    async function loadPegawai() {
-      var q = document.getElementById('search').value;
+    async function load() {
+      var q = document.getElementById('cari').value;
       var res = await fetch('/api/pegawai?search=' + encodeURIComponent(q));
       var data = await res.json();
-      if (!Array.isArray(data)) return;
 
       if (!q) {
-        var aktif = data.filter(function(p) { return p.status_aktif === 'Aktif'; }).length;
-        var cuti = data.filter(function(p) { return p.status_aktif !== 'Aktif'; }).length;
-        var totalGaji = data.reduce(function(sum, p) { return sum + Number(p.gaji_pokok || 0); }, 0);
-
-        document.getElementById('statTotal').innerText = data.length;
-        document.getElementById('statAktif').innerText = aktif;
-        document.getElementById('statCuti').innerText = cuti;
-        document.getElementById('statGaji').innerText = 'Rp ' + totalGaji.toLocaleString('id-ID');
-
-        var deptCount = {};
-        data.forEach(function(p) {
-          var d = p.nama_dept || 'Lainnya';
-          deptCount[d] = (deptCount[d] || 0) + 1;
-        });
-        var deptHtml = '';
-        for (var dept in deptCount) {
-          var jumlah = deptCount[dept];
-          var persen = data.length ? Math.round((jumlah / data.length) * 100) : 0;
-          deptHtml += '<div class="dept-row"><div class="dept-label"><span>' + dept + '</span><span>' + jumlah + ' Pegawai (' + persen + '%)</span></div><div class="progress-bg"><div class="progress-fill" style="width:' + persen + '%"></div></div></div>';
+        var aktif = 0, cuti = 0, gaji = 0, dMap = {};
+        for (var i = 0; i < data.length; i++) {
+          if (data[i].status_aktif === 'Aktif') aktif++; else cuti++;
+          gaji += Number(data[i].gaji_pokok || 0);
+          var dn = data[i].nama_dept || 'Lainnya';
+          dMap[dn] = (dMap[dn] || 0) + 1;
         }
-        document.getElementById('rekapDepartemen').innerHTML = deptHtml;
+        document.getElementById('tTotal').innerText = data.length;
+        document.getElementById('tAktif').innerText = aktif;
+        document.getElementById('tCuti').innerText = cuti;
+        document.getElementById('tGaji').innerText = 'Rp ' + gaji.toLocaleString('id-ID');
 
-        document.getElementById('tabelTerbaru').innerHTML = data.slice(-5).reverse().map(function(p) {
-          return '<tr><td><strong>' + p.nip + '</strong></td><td>' + p.nama_lengkap + '</td><td>' + p.jabatan + '</td><td>' + (p.nama_dept || '-') + '</td><td><span class="badge ' + (p.status_aktif === 'Aktif' ? 'badge-aktif' : 'badge-cuti') + '">' + p.status_aktif + '</span></td></tr>';
-        }).join('');
+        var dHtml = '';
+        for (var k in dMap) dHtml += '<p><b>' + k + '</b>: ' + dMap[k] + ' Pegawai</p>';
+        document.getElementById('deptList').innerHTML = dHtml;
+
+        var bHtml = '', last5 = data.slice(-5).reverse();
+        for (var j = 0; j < last5.length; j++) {
+          bHtml += '<tr><td>' + last5[j].nip + '</td><td>' + last5[j].nama_lengkap + '</td><td>' + last5[j].jabatan + '</td><td>' + (last5[j].nama_dept || '-') + '</td><td>' + last5[j].status_aktif + '</td></tr>';
+        }
+        document.getElementById('tbBaru').innerHTML = bHtml;
       }
 
-      document.getElementById('tabelPegawai').innerHTML = data.map(function(p) {
+      var aHtml = '';
+      for (var m = 0; m < data.length; m++) {
+        var x = data[m];
+        aHtml += '<tr><td>' + x.nip + '</td><td>' + x.nama_lengkap + '</td><td>' + x.jabatan + '</td><td>' + (x.nama_dept || '-') + '</td><td>' + x.status_aktif + '</td><td>Rp ' + Number(x.gaji_pokok).toLocaleString('id-ID') + '</td><td><button class="btn btn-blue" onclick="editSt(' + x.id + ',\'' + x.nama_lengkap + '\',\'' + x.jabatan + '\',' + x.departemen_id + ',\'' + x.status_aktif + '\',' + x.gaji_pokok + ')">Ubah Status</button> <button class="btn btn-red" onclick="del(' + x.id + ')">Hapus</button></td></tr>';
+      }
+      document.getElementById('tbAll').innerHTML = aHtml;
+    }
+
+    document.getElementById('fAdd').onsubmit = async function(e) {
+      e.preventDefault();
+      await fetch('/api/pegawai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nip: document.getElementById('nip').value, nama_lengkap: document.getElementById('nama').value,
+          email: document.getElementById('email').value, no_telepon: document.getElementById('telp').value,
+          jabatan: document.getElementById('jab').value, departemen_id: document.getElementById('dept').value,
+          tanggal_masuk: document.getElementById('tgl').value, status_aktif: 'Aktif', gaji_pokok: document.getElementById('gaji').value
+        })
+      });
+      e.target.reset();
+      load();
+    };
+
+    async function editSt(id, nm, jb, dp, st, gj) {
+      await fetch('/api/pegawai/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nama_lengkap: nm, jabatan: jb, departemen_id: dp, status_aktif: st === 'Aktif' ? 'Cuti' : 'Aktif', gaji_pokok: gj })
+      });
+      load();
+    }
+
+    async function del(id) {
+      if (confirm('Hapus data?')) { await fetch('/api/pegawai/' + id, { method: 'DELETE' }); load(); }
+    }
+
+    load();
+  </script>
+</body>
+</html>
