@@ -20,8 +20,8 @@
     th, td { border-bottom: 1px solid #e0f2fe; padding: 8px; text-align: left; }
     th { background: #bae6fd; }
     input, select { padding: 8px; margin: 3px; border: 1px solid #7dd3fc; border-radius: 5px; }
-    .btn { padding: 6px 11px; border: none; border-radius: 5px; color: #fff; cursor: pointer; font-size: 13px; }
-    .b-sky { background: #0284c7; } .b-org { background: #f59e0b; } .b-grn { background: #16a34a; } .b-red { background: #dc2626; } .b-gry { background: #64748b; }
+    .btn { padding: 7px 12px; border: none; border-radius: 5px; color: #fff; cursor: pointer; }
+    .b-sky { background: #0284c7; } .b-grn { background: #16a34a; } .b-red { background: #dc2626; }
     @media print { .side, .no-print { display: none; } }
   </style>
 </head>
@@ -49,9 +49,8 @@
 
     <div id="p1" style="display:none">
       <h2>Data Pegawai (CRUD)</h2>
-      <div class="box"><h3 id="fTitle">Tambah Pegawai Baru</h3>
+      <div class="box"><h3>Tambah Pegawai Baru</h3>
         <form id="fAdd">
-          <input type="hidden" id="editId">
           <input id="nip" placeholder="NIP (PEG0051)" required>
           <input id="nama" placeholder="Nama Lengkap" required>
           <input id="email" type="email" placeholder="Email" required>
@@ -59,10 +58,8 @@
           <input id="jab" placeholder="Jabatan" required>
           <select id="dept"><option value="1">Teknologi Informasi</option><option value="2">Sumber Daya Manusia</option><option value="3">Keuangan & Akuntansi</option><option value="4">Operasional</option><option value="5">Pemasaran</option></select>
           <input id="tgl" type="date" required>
-          <select id="stat"><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select>
           <input id="gaji" type="number" placeholder="Gaji Pokok" required>
-          <button type="submit" id="btnSub" class="btn b-sky">+ Simpan</button>
-          <button type="button" id="btnBatal" class="btn b-gry" style="display:none" onclick="resetForm()">Batal</button>
+          <button type="submit" class="btn b-sky">+ Simpan</button>
         </form>
       </div>
       <div class="box"><h3>Daftar Seluruh Pegawai</h3>
@@ -126,36 +123,8 @@
         lap();
       }
       document.getElementById('tAll').innerHTML = d.map(function(x) {
-        return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td><td><button class="btn b-org" onclick="isiEdit('+x.id+')">Edit</button> <button class="btn b-red" onclick="del('+x.id+')">Hapus</button></td></tr>';
+        return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td><td><button class="btn b-sky" onclick="upd('+x.id+',\''+x.nama_lengkap+'\',\''+x.jabatan+'\','+x.departemen_id+',\''+x.status_aktif+'\','+x.gaji_pokok+')">Status</button> <button class="btn b-red" onclick="del('+x.id+')">Hapus</button></td></tr>';
       }).join('');
-    }
-    function isiEdit(id) {
-      var x = db.find(function(item) { return item.id === id; });
-      if (!x) return;
-      document.getElementById('editId').value = x.id;
-      document.getElementById('nip').value = x.nip; document.getElementById('nip').disabled = true;
-      document.getElementById('nama').value = x.nama_lengkap;
-      document.getElementById('email').value = x.email; document.getElementById('email').disabled = true;
-      document.getElementById('telp').value = x.no_telepon || '';
-      document.getElementById('jab').value = x.jabatan;
-      document.getElementById('dept').value = x.departemen_id;
-      document.getElementById('tgl').value = (x.tanggal_masuk || '').slice(0, 10); document.getElementById('tgl').disabled = true;
-      document.getElementById('stat').value = x.status_aktif;
-      document.getElementById('gaji').value = Number(x.gaji_pokok);
-      document.getElementById('fTitle').innerText = 'Edit Data Pegawai (' + x.nip + ')';
-      document.getElementById('btnSub').innerText = 'Simpan Perubahan';
-      document.getElementById('btnBatal').style.display = 'inline-block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function resetForm() {
-      document.getElementById('fAdd').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('nip').disabled = false;
-      document.getElementById('email').disabled = false;
-      document.getElementById('tgl').disabled = false;
-      document.getElementById('fTitle').innerText = 'Tambah Pegawai Baru';
-      document.getElementById('btnSub').innerText = '+ Simpan';
-      document.getElementById('btnBatal').style.display = 'none';
     }
     function lap() {
       var st = document.getElementById('fSt').value;
@@ -166,3 +135,24 @@
     function csv() {
       var t = 'NIP,Nama,Email,Jabatan,Departemen,Status,Gaji\n' + db.map(function(x) {
         return [x.nip, '"'+x.nama_lengkap+'"', x.email, '"'+x.jabatan+'"', '"'+(x.nama_dept||'-')+'"', x.status_aktif, x.gaji_pokok].join(',');
+      }).join('\n');
+      var a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(t); a.download = 'Laporan_Pegawai.csv'; a.click();
+    }
+    document.getElementById('fAdd').onsubmit = async function(e) {
+      e.preventDefault();
+      await fetch('/api/pegawai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        nip: document.getElementById('nip').value, nama_lengkap: document.getElementById('nama').value, email: document.getElementById('email').value,
+        no_telepon: document.getElementById('telp').value, jabatan: document.getElementById('jab').value, departemen_id: document.getElementById('dept').value,
+        tanggal_masuk: document.getElementById('tgl').value, status_aktif: 'Aktif', gaji_pokok: document.getElementById('gaji').value
+      })});
+      e.target.reset(); load();
+    };
+    async function upd(id, n, j, dp, st, g) {
+      await fetch('/api/pegawai/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nama_lengkap: n, jabatan: j, departemen_id: dp, status_aktif: st === 'Aktif' ? 'Cuti' : 'Aktif', gaji_pokok: g })});
+      load();
+    }
+    async function del(id) { if (confirm('Hapus data?')) { await fetch('/api/pegawai/' + id, { method: 'DELETE' }); load(); } }
+    load();
+  </script>
+</body>
+</html>
