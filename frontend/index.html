@@ -11,7 +11,7 @@
     .sidebar-header { padding: 20px; background: #1e3a8a; font-weight: bold; font-size: 18px; border-bottom: 1px solid #334155; }
     .sidebar-header small { display: block; font-size: 12px; font-weight: normal; color: #93c5fd; margin-top: 4px; }
     .menu { list-style: none; padding: 12px 0; margin: 0; }
-    .menu li { padding: 14px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #cbd5e1; transition: 0.2s; }
+    .menu li { padding: 14px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #cbd5e1; }
     .menu li:hover, .menu li.active { background: #2563eb; color: white; font-weight: 600; }
     .main { flex: 1; display: flex; flex-direction: column; }
     .topbar { background: white; padding: 16px 28px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
@@ -50,10 +50,7 @@
 </head>
 <body>
   <aside class="sidebar">
-    <div class="sidebar-header">
-      SIMPEG CLOUD
-      <small>Sistem Informasi Kepegawaian</small>
-    </div>
+    <div class="sidebar-header">SIMPEG CLOUD<small>Sistem Informasi Kepegawaian</small></div>
     <ul class="menu">
       <li id="nav-dashboard" class="active" onclick="bukaHalaman('dashboard')">📊 Halaman Dashboard</li>
       <li id="nav-pegawai" onclick="bukaHalaman('pegawai')">👥 Data Pegawai (CRUD)</li>
@@ -127,43 +124,45 @@
 
   <script>
     function bukaHalaman(nama) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.menu li').forEach(m => m.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.menu li').forEach(function(m) { m.classList.remove('active'); });
       document.getElementById('page-' + nama).classList.add('active');
       document.getElementById('nav-' + nama).classList.add('active');
       document.getElementById('pageTitle').innerText = nama === 'dashboard' ? 'Halaman Dashboard' : 'Manajemen Data Pegawai';
     }
 
     async function loadPegawai() {
-      try {
-        const q = document.getElementById('search').value;
-        const res = await fetch('/api/pegawai?search=' + encodeURIComponent(q));
-        const data = await res.json();
-        if (!Array.isArray(data)) return;
+      var q = document.getElementById('search').value;
+      var res = await fetch('/api/pegawai?search=' + encodeURIComponent(q));
+      var data = await res.json();
+      if (!Array.isArray(data)) return;
 
-        if (!q) {
-          const aktif = data.filter(p => p.status_aktif === 'Aktif').length;
-          const cuti = data.filter(p => p.status_aktif !== 'Aktif').length;
-          const totalGaji = data.reduce((sum, p) => sum + Number(p.gaji_pokok || 0), 0);
+      if (!q) {
+        var aktif = data.filter(function(p) { return p.status_aktif === 'Aktif'; }).length;
+        var cuti = data.filter(function(p) { return p.status_aktif !== 'Aktif'; }).length;
+        var totalGaji = data.reduce(function(sum, p) { return sum + Number(p.gaji_pokok || 0); }, 0);
 
-          document.getElementById('statTotal').innerText = data.length;
-          document.getElementById('statAktif').innerText = aktif;
-          document.getElementById('statCuti').innerText = cuti;
-          document.getElementById('statGaji').innerText = 'Rp ' + totalGaji.toLocaleString('id-ID');
+        document.getElementById('statTotal').innerText = data.length;
+        document.getElementById('statAktif').innerText = aktif;
+        document.getElementById('statCuti').innerText = cuti;
+        document.getElementById('statGaji').innerText = 'Rp ' + totalGaji.toLocaleString('id-ID');
 
-          const deptCount = {};
-          data.forEach(p => {
-            const d = p.nama_dept || 'Lainnya';
-            deptCount[d] = (deptCount[d] || 0) + 1;
-          });
-          document.getElementById('rekapDepartemen').innerHTML = Object.entries(deptCount).map(([dept, jumlah]) => {
-            const persen = data.length ? Math.round((jumlah / data.length) * 100) : 0;
-            return '<div class="dept-row"><div class="dept-label"><span>' + dept + '</span><span>' + jumlah + ' Pegawai (' + persen + '%)</span></div><div class="progress-bg"><div class="progress-fill" style="width:' + persen + '%"></div></div></div>';
-          }).join('');
-
-          document.getElementById('tabelTerbaru').innerHTML = data.slice(-5).reverse().map(p =>
-            '<tr><td><strong>' + p.nip + '</strong></td><td>' + p.nama_lengkap + '</td><td>' + p.jabatan + '</td><td>' + (p.nama_dept || '-') + '</td><td><span class="badge ' + (p.status_aktif === 'Aktif' ? 'badge-aktif' : 'badge-cuti') + '">' + p.status_aktif + '</span></td></tr>'
-          ).join('');
+        var deptCount = {};
+        data.forEach(function(p) {
+          var d = p.nama_dept || 'Lainnya';
+          deptCount[d] = (deptCount[d] || 0) + 1;
+        });
+        var deptHtml = '';
+        for (var dept in deptCount) {
+          var jumlah = deptCount[dept];
+          var persen = data.length ? Math.round((jumlah / data.length) * 100) : 0;
+          deptHtml += '<div class="dept-row"><div class="dept-label"><span>' + dept + '</span><span>' + jumlah + ' Pegawai (' + persen + '%)</span></div><div class="progress-bg"><div class="progress-fill" style="width:' + persen + '%"></div></div></div>';
         }
+        document.getElementById('rekapDepartemen').innerHTML = deptHtml;
 
-        document.getElementById('tabelPegawai').innerHTML = data.map(p =>
+        document.getElementById('tabelTerbaru').innerHTML = data.slice(-5).reverse().map(function(p) {
+          return '<tr><td><strong>' + p.nip + '</strong></td><td>' + p.nama_lengkap + '</td><td>' + p.jabatan + '</td><td>' + (p.nama_dept || '-') + '</td><td><span class="badge ' + (p.status_aktif === 'Aktif' ? 'badge-aktif' : 'badge-cuti') + '">' + p.status_aktif + '</span></td></tr>';
+        }).join('');
+      }
+
+      document.getElementById('tabelPegawai').innerHTML = data.map(function(p) {
