@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>SIMPEG Cloud</title>
+  <title>SIMPEG Cloud - Sistem Informasi Kepegawaian</title>
   <style>
     body{font-family:Arial,sans-serif;margin:0;background:#e0f2fe;color:#0c4a6e;display:flex}
     .side{width:210px;background:#0284c7;color:#fff;min-height:100vh;padding:15px}
@@ -18,6 +18,10 @@
     input,select{padding:7px;margin:2px;border:1px solid #7dd3fc;border-radius:4px}
     .btn{padding:5px 10px;border:0;border-radius:4px;color:#fff;cursor:pointer}
     .b1{background:#0284c7}.b2{background:#f59e0b}.b3{background:#dc2626}.b4{background:#16a34a}
+    .ttd-wrap{display:flex;justify-content:space-between;margin-top:40px;padding:0 30px;color:#000}
+    .ttd-box{text-align:center;width:240px;font-size:13px}
+    .ttd-space{height:65px}
+    @media print{.side,.no-print{display:none!important}body{background:#fff}.box{border:0;padding:0}th,td{border:1px solid #999;color:#000}}
   </style>
 </head>
 <body>
@@ -39,13 +43,12 @@
       </div>
       <div class="box"><h4>5 Pegawai Terbaru</h4><table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead><tbody id="tNew"></tbody></table></div>
     </div>
-
     <div id="p1" style="display:none">
       <h2>Data Pegawai (CRUD)</h2>
       <div class="box"><h4 id="ft">Tambah Pegawai Baru</h4>
         <form id="fAdd">
           <input type="hidden" id="eid">
-          <input id="nip" placeholder="NIP (PEG0051)" required>
+          <input id="nip" placeholder="NIP (18 Digit)" required>
           <input id="nama" placeholder="Nama Lengkap" required>
           <input id="email" type="email" placeholder="Email" required>
           <input id="telp" placeholder="No Telepon">
@@ -70,12 +73,22 @@
     </div>
 
     <div id="p3" style="display:none">
-      <h2>Laporan & Export</h2>
+      <h2 class="no-print">Laporan & Export</h2>
       <div class="box">
-        <select id="fSt" onchange="lap()"><option value="">Semua Status</option><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select>
-        <button class="btn b1" onclick="window.print()">Cetak PDF</button>
-        <button class="btn b4" onclick="csv()">Download CSV</button>
+        <div class="no-print" style="margin-bottom:12px">
+          <select id="fSt" onchange="lap()"><option value="">Semua Status</option><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select>
+          <button class="btn b1" onclick="window.print()">Cetak PDF</button>
+          <button class="btn b4" onclick="csv()">Download CSV</button>
+        </div>
+        <div style="text-align:center;margin-bottom:14px">
+          <h3 style="margin:0">LAPORAN DATA KEPEGAWAIAN (SIMPEG CLOUD)</h3>
+          <small>Dicetak secara otomatis melalui Sistem Informasi Kepegawaian Berbasis Cloud</small>
+        </div>
         <table><thead><tr><th>NIP</th><th>Nama</th><th>Email</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th></tr></thead><tbody id="tLap"></tbody></table>
+        <div class="ttd-wrap">
+          <div class="ttd-box">Mengetahui,<br>Kepala Bagian Kepegawaian,<div class="ttd-space"></div><b>(........................................)</b><br>NIP. ....................................</div>
+          <div class="ttd-box">Kupang, 29 November 2026<br>Admin Kepegawaian,<div class="ttd-space"></div><b>(Almina Tawu)</b><br>NIP. 199508172022032001</div>
+        </div>
       </div>
     </div>
   </div>
