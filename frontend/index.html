@@ -7,23 +7,17 @@
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f1f5f9; color: #1e293b; display: flex; min-height: 100vh; }
-
-    /* Sidebar Navigasi */
     .sidebar { width: 240px; background: #0f172a; color: white; display: flex; flex-direction: column; flex-shrink: 0; }
     .sidebar-header { padding: 20px; background: #1e3a8a; font-weight: bold; font-size: 18px; border-bottom: 1px solid #334155; }
     .sidebar-header small { display: block; font-size: 12px; font-weight: normal; color: #93c5fd; margin-top: 4px; }
     .menu { list-style: none; padding: 12px 0; margin: 0; }
     .menu li { padding: 14px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #cbd5e1; transition: 0.2s; }
     .menu li:hover, .menu li.active { background: #2563eb; color: white; font-weight: 600; }
-
-    /* Area Konten Utama */
     .main { flex: 1; display: flex; flex-direction: column; }
     .topbar { background: white; padding: 16px 28px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
     .topbar h2 { margin: 0; font-size: 20px; color: #0f172a; }
     .badge-cloud { background: #dcfce7; color: #166534; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
     .content { padding: 24px 28px; max-width: 1200px; width: 100%; }
-
-    /* Halaman & Kartu */
     .page { display: none; }
     .page.active { display: block; }
     .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -33,17 +27,12 @@
     .card-stat.purple { border-left-color: #7c3aed; }
     .card-stat h4 { margin: 0 0 8px 0; font-size: 13px; color: #64748b; text-transform: uppercase; }
     .card-stat .value { font-size: 26px; font-weight: bold; color: #0f172a; }
-
     .panel { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
     .panel h3 { margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; font-size: 17px; }
-
-    /* Progress Bar Rekap Departemen */
     .dept-row { margin-bottom: 14px; }
     .dept-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; font-weight: 500; }
     .progress-bg { background: #e2e8f0; height: 10px; border-radius: 6px; overflow: hidden; }
     .progress-fill { background: #2563eb; height: 100%; border-radius: 6px; }
-
-    /* Form & Tabel */
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
     input, select, button { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
     .btn-save { background: #16a34a; color: white; border: none; font-weight: bold; cursor: pointer; }
@@ -57,16 +46,9 @@
     .badge { padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
     .badge-aktif { background: #dcfce7; color: #166534; }
     .badge-cuti { background: #ffedd5; color: #9a3412; }
-
-    @media (max-width: 768px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; }
-    }
   </style>
 </head>
 <body>
-
-  <!-- SIDEBAR MENU -->
   <aside class="sidebar">
     <div class="sidebar-header">
       SIMPEG CLOUD
@@ -78,7 +60,6 @@
     </ul>
   </aside>
 
-  <!-- KONTEN UTAMA -->
   <div class="main">
     <div class="topbar">
       <h2 id="pageTitle">Halaman Dashboard</h2>
@@ -86,50 +67,26 @@
     </div>
 
     <div class="content">
-      <!-- HALAMAN 1: DASHBOARD -->
       <div id="page-dashboard" class="page active">
         <div class="dashboard-grid">
-          <div class="card-stat">
-            <h4>Total Pegawai</h4>
-            <div class="value" id="statTotal">0</div>
-          </div>
-          <div class="card-stat green">
-            <h4>Pegawai Aktif</h4>
-            <div class="value" id="statAktif">0</div>
-          </div>
-          <div class="card-stat orange">
-            <h4>Pegawai Cuti</h4>
-            <div class="value" id="statCuti">0</div>
-          </div>
-          <div class="card-stat purple">
-            <h4>Total Gaji / Bulan</h4>
-            <div class="value" id="statGaji">Rp 0</div>
-          </div>
+          <div class="card-stat"><h4>Total Pegawai</h4><div class="value" id="statTotal">0</div></div>
+          <div class="card-stat green"><h4>Pegawai Aktif</h4><div class="value" id="statAktif">0</div></div>
+          <div class="card-stat orange"><h4>Pegawai Cuti</h4><div class="value" id="statCuti">0</div></div>
+          <div class="card-stat purple"><h4>Total Gaji / Bulan</h4><div class="value" id="statGaji">Rp 0</div></div>
         </div>
-
         <div class="panel">
           <h3>Distribusi Pegawai per Departemen</h3>
           <div id="rekapDepartemen">Memuat statistik departemen...</div>
         </div>
-
         <div class="panel">
           <h3>5 Pegawai Terbaru Terdaftar</h3>
           <table>
-            <thead>
-              <tr>
-                <th>NIP</th>
-                <th>Nama Lengkap</th>
-                <th>Jabatan</th>
-                <th>Departemen</th>
-                <th>Status</th>
-              </tr>
-            </thead>
+            <thead><tr><th>NIP</th><th>Nama Lengkap</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead>
             <tbody id="tabelTerbaru"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- HALAMAN 2: DATA PEGAWAI -->
       <div id="page-pegawai" class="page">
         <div class="panel">
           <h3>Tambah Pegawai Baru</h3>
@@ -157,20 +114,9 @@
             <h3 style="border:none; margin:0; padding:0;">Daftar Seluruh Pegawai</h3>
             <input type="text" id="search" placeholder="Cari NIP, Nama, atau Jabatan..." onkeyup="loadPegawai()">
           </div>
-
           <div style="overflow-x:auto;">
             <table>
-              <thead>
-                <tr>
-                  <th>NIP</th>
-                  <th>Nama Lengkap</th>
-                  <th>Jabatan</th>
-                  <th>Departemen</th>
-                  <th>Status</th>
-                  <th>Gaji Pokok</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
+              <thead><tr><th>NIP</th><th>Nama Lengkap</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji Pokok</th><th>Aksi</th></tr></thead>
               <tbody id="tabelPegawai"></tbody>
             </table>
           </div>
@@ -189,28 +135,35 @@
     }
 
     async function loadPegawai() {
-      const q = document.getElementById('search').value;
-      const res = await fetch(`/api/pegawai?search=${encodeURIComponent(q)}`);
-      const data = await res.json();
+      try {
+        const q = document.getElementById('search').value;
+        const res = await fetch('/api/pegawai?search=' + encodeURIComponent(q));
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
 
-      // Update Statistik Dashboard (saat pencarian kosong)
-      if (!q) {
-        const aktif = data.filter(p => p.status_aktif === 'Aktif').length;
-        const cuti = data.filter(p => p.status_aktif !== 'Aktif').length;
-        const totalGaji = data.reduce((sum, p) => sum + Number(p.gaji_pokok || 0), 0);
+        if (!q) {
+          const aktif = data.filter(p => p.status_aktif === 'Aktif').length;
+          const cuti = data.filter(p => p.status_aktif !== 'Aktif').length;
+          const totalGaji = data.reduce((sum, p) => sum + Number(p.gaji_pokok || 0), 0);
 
-        document.getElementById('statTotal').innerText = data.length;
-        document.getElementById('statAktif').innerText = aktif;
-        document.getElementById('statCuti').innerText = cuti;
-        document.getElementById('statGaji').innerText = 'Rp ' + totalGaji.toLocaleString('id-ID');
+          document.getElementById('statTotal').innerText = data.length;
+          document.getElementById('statAktif').innerText = aktif;
+          document.getElementById('statCuti').innerText = cuti;
+          document.getElementById('statGaji').innerText = 'Rp ' + totalGaji.toLocaleString('id-ID');
 
-        // Rekap per Departemen
-        const deptCount = {};
-        data.forEach(p => {
-          const d = p.nama_dept || 'Lainnya';
-          deptCount[d] = (deptCount[d] || 0) + 1;
-        });
-        document.getElementById('rekapDepartemen').innerHTML = Object.entries(deptCount).map(([dept, jumlah]) => {
-          const persen = data.length ? Math.round((jumlah / data.length) * 100) : 0;
-          return `
-            <div class="dept-row">
+          const deptCount = {};
+          data.forEach(p => {
+            const d = p.nama_dept || 'Lainnya';
+            deptCount[d] = (deptCount[d] || 0) + 1;
+          });
+          document.getElementById('rekapDepartemen').innerHTML = Object.entries(deptCount).map(([dept, jumlah]) => {
+            const persen = data.length ? Math.round((jumlah / data.length) * 100) : 0;
+            return '<div class="dept-row"><div class="dept-label"><span>' + dept + '</span><span>' + jumlah + ' Pegawai (' + persen + '%)</span></div><div class="progress-bg"><div class="progress-fill" style="width:' + persen + '%"></div></div></div>';
+          }).join('');
+
+          document.getElementById('tabelTerbaru').innerHTML = data.slice(-5).reverse().map(p =>
+            '<tr><td><strong>' + p.nip + '</strong></td><td>' + p.nama_lengkap + '</td><td>' + p.jabatan + '</td><td>' + (p.nama_dept || '-') + '</td><td><span class="badge ' + (p.status_aktif === 'Aktif' ? 'badge-aktif' : 'badge-cuti') + '">' + p.status_aktif + '</span></td></tr>'
+          ).join('');
+        }
+
+        document.getElementById('tabelPegawai').innerHTML = data.map(p =>
