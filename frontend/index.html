@@ -2,13 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>SIMPEG Cloud - Sistem Informasi Kepegawaian</title>
+  <title>SIMPEG Cloud - Perusahaan Skala Menengah</title>
   <style>
     body{font-family:Arial,sans-serif;margin:0;background:#e0f2fe;color:#0c4a6e;display:flex}
-    .side{width:210px;background:#0284c7;color:#fff;min-height:100vh;padding:15px}
+    .side{width:220px;background:#0284c7;color:#fff;min-height:100vh;padding:15px}
     .nav{display:block;width:100%;padding:10px;margin-bottom:8px;background:#0369a1;color:#fff;border:0;text-align:left;cursor:pointer;border-radius:5px}
     .nav.on,.nav:hover{background:#7dd3fc;color:#0c4a6e;font-weight:bold}
     .main{flex:1;padding:20px}
+    .banner{background:linear-gradient(90deg,#0284c7,#0ea5e9);color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:16px}
+    .banner h3{margin:0;font-size:15px;line-height:1.4}
     .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
     .card,.box{background:#fff;padding:15px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:16px}
     .card b{display:block;font-size:20px;margin-top:5px}
@@ -27,12 +29,16 @@
 <body>
   <div class="side">
     <h3>SIMPEG CLOUD</h3>
+    <small style="display:block;margin:-10px 0 15px;color:#bae6fd">Perusahaan Skala Menengah</small>
     <button id="m0" class="nav on" onclick="tab(0)">Halaman Dashboard</button>
     <button id="m1" class="nav" onclick="tab(1)">Data Pegawai (CRUD)</button>
     <button id="m2" class="nav" onclick="tab(2)">Data Departemen</button>
     <button id="m3" class="nav" onclick="tab(3)">Laporan & Export</button>
   </div>
   <div class="main">
+    <div class="banner no-print">
+      <h3>PERANCANGAN DAN IMPLEMENTASI SISTEM INFORMASI KEPEGAWAIAN BERBASIS CLOUD (SIMPEG CLOUD) PADA PERUSAHAAN SKALA MENENGAH</h3>
+    </div>
     <div id="p0">
       <h2>Halaman Dashboard</h2>
       <div class="grid">
@@ -82,12 +88,12 @@
         </div>
         <div style="text-align:center;margin-bottom:14px">
           <h3 style="margin:0">LAPORAN DATA KEPEGAWAIAN (SIMPEG CLOUD)</h3>
-          <small>Dicetak secara otomatis melalui Sistem Informasi Kepegawaian Berbasis Cloud</small>
+          <small>Sistem Informasi Kepegawaian Berbasis Cloud pada Perusahaan Skala Menengah</small>
         </div>
         <table><thead><tr><th>NIP</th><th>Nama</th><th>Email</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th></tr></thead><tbody id="tLap"></tbody></table>
         <div class="ttd-wrap">
           <div class="ttd-box">Mengetahui,<br>Kepala Bagian Kepegawaian,<div class="ttd-space"></div><b>(........................................)</b><br>NIP. ....................................</div>
-          <div class="ttd-box">Kupang, 29 November 2026<br>Admin Kepegawaian,<div class="ttd-space"></div><b>(Almina Tawu)</b><br>NIP. 199508172022032001</div>
+          <div class="ttd-box">Kupang, 1 Desember 2026<br>Admin Kepegawaian,<div class="ttd-space"></div><b>(Almina Tawu)</b><br>NIM. 248111020</div>
         </div>
       </div>
     </div>
