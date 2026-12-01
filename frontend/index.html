@@ -1,139 +1,95 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>SIMPEG Cloud - Perusahaan Skala Menengah</title>
-  <style>
-    body{font-family:Arial,sans-serif;margin:0;background:#e0f2fe;color:#0c4a6e;display:flex}
-    .side{width:220px;background:#0284c7;color:#fff;min-height:100vh;padding:15px}
-    .nav{display:block;width:100%;padding:10px;margin-bottom:8px;background:#0369a1;color:#fff;border:0;text-align:left;cursor:pointer;border-radius:5px}
-    .nav.on,.nav:hover{background:#7dd3fc;color:#0c4a6e;font-weight:bold}
-    .main{flex:1;padding:20px}
-    .banner{background:linear-gradient(90deg,#0284c7,#0ea5e9);color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:16px}
-    .banner h3{margin:0;font-size:15px;line-height:1.4}
-    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-    .card,.box{background:#fff;padding:15px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:16px}
-    .card b{display:block;font-size:20px;margin-top:5px}
-    table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
-    th,td{border-bottom:1px solid #e0f2fe;padding:7px;text-align:left}
-    th{background:#bae6fd}
-    input,select{padding:7px;margin:2px;border:1px solid #7dd3fc;border-radius:4px}
-    .btn{padding:5px 10px;border:0;border-radius:4px;color:#fff;cursor:pointer}
-    .b1{background:#0284c7}.b2{background:#f59e0b}.b3{background:#dc2626}.b4{background:#16a34a}
-    .ttd-wrap{display:flex;justify-content:space-between;margin-top:40px;padding:0 30px;color:#000}
-    .ttd-box{text-align:center;width:240px;font-size:13px}
-    .ttd-space{height:65px}
-    @media print{.side,.no-print{display:none!important}body{background:#fff}.box{border:0;padding:0}th,td{border:1px solid #999;color:#000}}
-  </style>
+<meta charset="UTF-8">
+<title>SIMPEG Cloud - Perusahaan Skala Menengah</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#e0f2fe;color:#0c4a6e}
+.lw{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.lb{background:#fff;width:360px;padding:24px;border-radius:10px;border-top:5px solid #0284c7;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.lb input,.lb button{width:100%;box-sizing:border-box;padding:9px;margin:6px 0;border-radius:5px}
+.lb input{border:1px solid #7dd3fc}.lb button{background:#0284c7;color:#fff;border:0;font-weight:bold;cursor:pointer}
+.app{display:none}.fl{display:flex;min-height:100vh}
+.sd{width:210px;background:#0284c7;color:#fff;padding:15px;display:flex;flex-direction:column}
+.nv{display:block;width:100%;padding:9px;margin-bottom:6px;background:#0369a1;color:#fff;border:0;text-align:left;cursor:pointer;border-radius:5px}
+.nv.on,.nv:hover{background:#7dd3fc;color:#0c4a6e;font-weight:bold}
+.mn{flex:1;padding:18px}.bn{background:#0284c7;color:#fff;padding:12px;border-radius:8px;margin-bottom:14px;font-weight:bold;font-size:13px}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.cd,.bx{background:#fff;padding:14px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:14px}
+.cd b{display:block;font-size:19px;margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+th,td{border-bottom:1px solid #e0f2fe;padding:6px;text-align:left}th{background:#bae6fd}
+.bx input,.bx select{padding:6px;margin:2px;border:1px solid #7dd3fc;border-radius:4px}
+.bt{padding:5px 9px;border:0;border-radius:4px;color:#fff;cursor:pointer;background:#0284c7}
+.ttd{display:flex;justify-content:space-between;margin-top:30px;padding:0 20px;color:#000;font-size:13px;text-align:center}
+@media print{.sd,.np{display:none!important}body{background:#fff}.bx{border:0;padding:0}th,td{border:1px solid #999;color:#000}}
+</style>
 </head>
 <body>
-  <div class="side">
-    <h3>SIMPEG CLOUD</h3>
-    <small style="display:block;margin:-10px 0 15px;color:#bae6fd">Perusahaan Skala Menengah</small>
-    <button id="m0" class="nav on" onclick="tab(0)">Halaman Dashboard</button>
-    <button id="m1" class="nav" onclick="tab(1)">Data Pegawai (CRUD)</button>
-    <button id="m2" class="nav" onclick="tab(2)">Data Departemen</button>
-    <button id="m3" class="nav" onclick="tab(3)">Laporan & Export</button>
+<div id="vL" class="lw"><div class="lb">
+  <h2 style="margin:0 0 6px;color:#0284c7">LOGIN SIMPEG CLOUD</h2>
+  <small>SISTEM INFORMASI KEPEGAWAIAN BERBASIS CLOUD PADA PERUSAHAAN SKALA MENENGAH</small>
+  <form id="fL" style="margin-top:12px">
+    <input id="u" placeholder="Username" required><input id="p" type="password" placeholder="Password" required>
+    <button type="submit">Masuk</button>
+  </form>
+  <small style="display:block;margin-top:10px">Demo: <b>admin</b> / <b>admin123</b></small>
+</div></div>
+
+<div id="vA" class="app"><div class="fl">
+  <div class="sd">
+    <h3 style="margin:0 0 4px">SIMPEG CLOUD</h3><small style="color:#bae6fd;margin-bottom:14px">Admin: Almina Tawu</small>
+    <button id="m0" class="nv on" onclick="tb(0)">Dashboard</button>
+    <button id="m1" class="nv" onclick="tb(1)">Data Pegawai</button>
+    <button id="m2" class="nv" onclick="tb(2)">Departemen</button>
+    <button id="m3" class="nv" onclick="tb(3)">Laporan</button>
+    <button class="nv" style="margin-top:auto;background:#dc2626;text-align:center" onclick="out()">Logout</button>
   </div>
-  <div class="main">
-    <div class="banner no-print">
-      <h3>PERANCANGAN DAN IMPLEMENTASI SISTEM INFORMASI KEPEGAWAIAN BERBASIS CLOUD (SIMPEG CLOUD) PADA PERUSAHAAN SKALA MENENGAH</h3>
-    </div>
+  <div class="mn">
+    <div class="bn np">PERANCANGAN DAN IMPLEMENTASI SISTEM INFORMASI KEPEGAWAIAN BERBASIS CLOUD (SIMPEG CLOUD) PADA PERUSAHAAN SKALA MENENGAH</div>
     <div id="p0">
-      <h2>Halaman Dashboard</h2>
-      <div class="grid">
-        <div class="card"><small>TOTAL PEGAWAI</small><b id="c0">0</b></div>
-        <div class="card"><small>PEGAWAI AKTIF</small><b id="c1">0</b></div>
-        <div class="card"><small>PEGAWAI CUTI</small><b id="c2">0</b></div>
-        <div class="card"><small>TOTAL GAJI / BULAN</small><b id="c3">Rp 0</b></div>
-      </div>
-      <div class="box"><h4>5 Pegawai Terbaru</h4><table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead><tbody id="tNew"></tbody></table></div>
+      <div class="gr"><div class="cd"><small>TOTAL PEGAWAI</small><b id="c0">0</b></div><div class="cd"><small>AKTIF</small><b id="c1">0</b></div><div class="cd"><small>CUTI</small><b id="c2">0</b></div><div class="cd"><small>TOTAL GAJI</small><b id="c3">Rp 0</b></div></div>
+      <div class="bx"><h4>5 Pegawai Terbaru</h4><table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th></tr></thead><tbody id="tN"></tbody></table></div>
     </div>
     <div id="p1" style="display:none">
-      <h2>Data Pegawai (CRUD)</h2>
-      <div class="box"><h4 id="ft">Tambah Pegawai Baru</h4>
-        <form id="fAdd">
-          <input type="hidden" id="eid">
-          <input id="nip" placeholder="NIP (18 Digit)" required>
-          <input id="nama" placeholder="Nama Lengkap" required>
-          <input id="email" type="email" placeholder="Email" required>
-          <input id="telp" placeholder="No Telepon">
-          <input id="jab" placeholder="Jabatan" required>
-          <select id="dept"><option value="1">Teknologi Informasi</option><option value="2">Sumber Daya Manusia</option><option value="3">Keuangan & Akuntansi</option><option value="4">Operasional</option><option value="5">Pemasaran</option></select>
-          <input id="tgl" type="date" required>
-          <select id="stat"><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select>
-          <input id="gaji" type="number" placeholder="Gaji Pokok" required>
-          <button type="submit" id="bSub" class="btn b1">+ Simpan</button>
-          <button type="button" id="bBat" class="btn" style="background:#64748b;display:none" onclick="rst()">Batal</button>
-        </form>
-      </div>
-      <div class="box"><h4>Daftar Pegawai</h4>
-        <input id="q" placeholder="Cari NIP / Nama..." onkeyup="load()">
-        <table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th><th>Aksi</th></tr></thead><tbody id="tAll"></tbody></table>
-      </div>
+      <div class="bx"><h4 id="ft">Tambah Pegawai</h4><form id="fA">
+        <input type="hidden" id="eid"><input id="nip" placeholder="NIP 18 Digit" required><input id="nama" placeholder="Nama" required><input id="email" type="email" placeholder="Email" required><input id="telp" placeholder="Telepon"><input id="jab" placeholder="Jabatan" required>
+        <select id="dept"><option value="1">Teknologi Informasi</option><option value="2">SDM</option><option value="3">Keuangan</option><option value="4">Operasional</option><option value="5">Pemasaran</option></select>
+        <input id="tgl" type="date" required><select id="stat"><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select><input id="gaji" type="number" placeholder="Gaji" required>
+        <button type="submit" id="bS" class="bt">+ Simpan</button><button type="button" id="bB" class="bt" style="background:#64748b;display:none" onclick="rs()">Batal</button>
+      </form></div>
+      <div class="bx"><input id="q" placeholder="Cari NIP/Nama..." onkeyup="ld()"><table><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th><th>Aksi</th></tr></thead><tbody id="tA"></tbody></table></div>
     </div>
-
-    <div id="p2" style="display:none">
-      <h2>Data Departemen</h2>
-      <div class="box"><table><thead><tr><th>Departemen</th><th>Jumlah</th><th>Aktif</th><th>Total Gaji</th></tr></thead><tbody id="tDept"></tbody></table></div>
-    </div>
-
-    <div id="p3" style="display:none">
-      <h2 class="no-print">Laporan & Export</h2>
-      <div class="box">
-        <div class="no-print" style="margin-bottom:12px">
-          <select id="fSt" onchange="lap()"><option value="">Semua Status</option><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select>
-          <button class="btn b1" onclick="window.print()">Cetak PDF</button>
-          <button class="btn b4" onclick="csv()">Download CSV</button>
-        </div>
-        <div style="text-align:center;margin-bottom:14px">
-          <h3 style="margin:0">LAPORAN DATA KEPEGAWAIAN (SIMPEG CLOUD)</h3>
-          <small>Sistem Informasi Kepegawaian Berbasis Cloud pada Perusahaan Skala Menengah</small>
-        </div>
-        <table><thead><tr><th>NIP</th><th>Nama</th><th>Email</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th></tr></thead><tbody id="tLap"></tbody></table>
-        <div class="ttd-wrap">
-          <div class="ttd-box">Mengetahui,<br>Kepala Bagian Kepegawaian,<div class="ttd-space"></div><b>(........................................)</b><br>NIP. ....................................</div>
-          <div class="ttd-box">Kupang, 1 Desember 2026<br>Admin Kepegawaian,<div class="ttd-space"></div><b>(Almina Tawu)</b><br>NIM. 248111020</div>
-        </div>
-      </div>
-    </div>
+    <div id="p2" style="display:none"><div class="bx"><table><thead><tr><th>Departemen</th><th>Jumlah</th><th>Aktif</th><th>Total Gaji</th></tr></thead><tbody id="tD"></tbody></table></div></div>
+    <div id="p3" style="display:none"><div class="bx">
+      <div class="np"><select id="fS" onchange="lp()"><option value="">Semua</option><option value="Aktif">Aktif</option><option value="Cuti">Cuti</option></select> <button class="bt" onclick="window.print()">Cetak PDF</button> <button class="bt" style="background:#16a34a" onclick="cs()">CSV</button></div>
+      <h3 style="text-align:center;margin:10px 0">LAPORAN DATA KEPEGAWAIAN (SIMPEG CLOUD)</h3>
+      <table><thead><tr><th>NIP</th><th>Nama</th><th>Email</th><th>Jabatan</th><th>Departemen</th><th>Status</th><th>Gaji</th></tr></thead><tbody id="tL"></tbody></table>
+      <div class="ttd"><div>Mengetahui,<br>Kepala Bagian Kepegawaian,<div style="height:55px"></div><b>(....................................)</b></div><div>Kupang, 1 Desember 2026<br>Admin Kepegawaian,<div style="height:55px"></div><b>(Almina Tawu)</b><br>NIM. 248111020</div></div>
+    </div></div>
   </div>
-
-  <script>
-    var db=[];
-    function tab(n){for(var i=0;i<4;i++){document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('m'+i).className=i===n?'nav on':'nav';}}
-    async function load(){
-      var s=document.getElementById('q').value,r=await fetch('/api/pegawai?search='+encodeURIComponent(s)),d=await r.json();
-      if(!s){
-        db=d;var a=0,c=0,g=0,dm={};
-        d.forEach(function(x){x.status_aktif==='Aktif'?a++:c++;var gj=Number(x.gaji_pokok||0);g+=gj;var k=x.nama_dept||'Lainnya';if(!dm[k])dm[k]={j:0,a:0,g:0};dm[k].j++;if(x.status_aktif==='Aktif')dm[k].a++;dm[k].g+=gj;});
-        document.getElementById('c0').innerText=d.length;document.getElementById('c1').innerText=a;document.getElementById('c2').innerText=c;document.getElementById('c3').innerText='Rp '+g.toLocaleString('id-ID');
-        document.getElementById('tNew').innerHTML=d.slice(-5).reverse().map(function(x){return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td></tr>';}).join('');
-        var dh='';for(var k in dm)dh+='<tr><td><b>'+k+'</b></td><td>'+dm[k].j+'</td><td>'+dm[k].a+'</td><td>Rp '+dm[k].g.toLocaleString('id-ID')+'</td></tr>';
-        document.getElementById('tDept').innerHTML=dh;lap();
-      }
-      document.getElementById('tAll').innerHTML=d.map(function(x){return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td><td><button class="btn b2" onclick="edt('+x.id+')">Edit</button> <button class="btn b3" onclick="del('+x.id+')">Hapus</button></td></tr>';}).join('');
-    }
-    function edt(id){
-      var x=db.find(function(i){return i.id===id});if(!x)return;
-      document.getElementById('eid').value=x.id;document.getElementById('nip').value=x.nip;document.getElementById('nip').disabled=true;
-      document.getElementById('nama').value=x.nama_lengkap;document.getElementById('email').value=x.email;document.getElementById('email').disabled=true;
-      document.getElementById('telp').value=x.no_telepon||'';document.getElementById('jab').value=x.jabatan;document.getElementById('dept').value=x.departemen_id;
-      document.getElementById('tgl').value=(x.tanggal_masuk||'').slice(0,10);document.getElementById('tgl').disabled=true;
-      document.getElementById('stat').value=x.status_aktif;document.getElementById('gaji').value=Number(x.gaji_pokok);
-      document.getElementById('ft').innerText='Edit Pegawai ('+x.nip+')';document.getElementById('bSub').innerText='Simpan Perubahan';document.getElementById('bBat').style.display='inline-block';
-    }
-    function rst(){document.getElementById('fAdd').reset();document.getElementById('eid').value='';document.getElementById('nip').disabled=false;document.getElementById('email').disabled=false;document.getElementById('tgl').disabled=false;document.getElementById('ft').innerText='Tambah Pegawai Baru';document.getElementById('bSub').innerText='+ Simpan';document.getElementById('bBat').style.display='none';}
-    function lap(){var st=document.getElementById('fSt').value;document.getElementById('tLap').innerHTML=db.filter(function(x){return !st||x.status_aktif===st}).map(function(x){return '<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.email+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td></tr>';}).join('');}
-    function csv(){var t='NIP,Nama,Email,Jabatan,Departemen,Status,Gaji\n'+db.map(function(x){return[x.nip,'"'+x.nama_lengkap+'"',x.email,'"'+x.jabatan+'"','"'+(x.nama_dept||'-')+'"',x.status_aktif,x.gaji_pokok].join(',')}).join('\n');var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(t);a.download='Laporan_Pegawai.csv';a.click();}
-    document.getElementById('fAdd').onsubmit=async function(e){
-      e.preventDefault();var id=document.getElementById('eid').value;
-      var body=id?{nama_lengkap:document.getElementById('nama').value,jabatan:document.getElementById('jab').value,departemen_id:document.getElementById('dept').value,status_aktif:document.getElementById('stat').value,gaji_pokok:document.getElementById('gaji').value}:{nip:document.getElementById('nip').value,nama_lengkap:document.getElementById('nama').value,email:document.getElementById('email').value,no_telepon:document.getElementById('telp').value,jabatan:document.getElementById('jab').value,departemen_id:document.getElementById('dept').value,tanggal_masuk:document.getElementById('tgl').value,status_aktif:document.getElementById('stat').value,gaji_pokok:document.getElementById('gaji').value};
-      await fetch(id?'/api/pegawai/'+id:'/api/pegawai',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-      rst();load();
-    };
-    async function del(id){if(confirm('Hapus data?')){await fetch('/api/pegawai/'+id,{method:'DELETE'});load();}}
-    load();
-  </script>
+</div></div>
+<script>
+var db=[];
+function ck(){var k=localStorage.getItem('s1')==='1';vL.style.display=k?'none':'flex';vA.style.display=k?'block':'none';if(k)ld();}
+fL.onsubmit=function(e){e.preventDefault();if(u.value==='admin'&&p.value==='admin123'){localStorage.setItem('s1','1');ck();}else alert('Login salah!');};
+function out(){localStorage.removeItem('s1');ck();}
+function tb(n){for(var i=0;i<4;i++){document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('m'+i).className=i===n?'nv on':'nv';}}
+async function ld(){
+  var s=q.value,r=await fetch('/api/pegawai?search='+encodeURIComponent(s)),d=await r.json();
+  if(!s){db=d;var a=0,c=0,g=0,dm={};d.forEach(function(x){x.status_aktif==='Aktif'?a++:c++;var gj=Number(x.gaji_pokok||0);g+=gj;var k=x.nama_dept||'-';if(!dm[k])dm[k]={j:0,a:0,g:0};dm[k].j++;if(x.status_aktif==='Aktif')dm[k].a++;dm[k].g+=gj;});
+  c0.innerText=d.length;c1.innerText=a;c2.innerText=c;c3.innerText='Rp '+g.toLocaleString('id-ID');
+  tN.innerHTML=d.slice(-5).reverse().map(function(x){return'<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td></tr>'}).join('');
+  var dh='';for(var k in dm)dh+='<tr><td><b>'+k+'</b></td><td>'+dm[k].j+'</td><td>'+dm[k].a+'</td><td>Rp '+dm[k].g.toLocaleString('id-ID')+'</td></tr>';tD.innerHTML=dh;lp();}
+  tA.innerHTML=d.map(function(x){return'<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td><td><button class="bt" style="background:#f59e0b" onclick="ed('+x.id+')">Edit</button> <button class="bt" style="background:#dc2626" onclick="dl('+x.id+')">Hapus</button></td></tr>'}).join('');
+}
+function ed(i){var x=db.find(function(z){return z.id===i});if(!x)return;eid.value=x.id;nip.value=x.nip;nip.disabled=true;nama.value=x.nama_lengkap;email.value=x.email;email.disabled=true;telp.value=x.no_telepon||'';jab.value=x.jabatan;dept.value=x.departemen_id;tgl.value=(x.tanggal_masuk||'').slice(0,10);tgl.disabled=true;stat.value=x.status_aktif;gaji.value=Number(x.gaji_pokok);ft.innerText='Edit ('+x.nip+')';bS.innerText='Update';bB.style.display='inline-block';}
+function rs(){fA.reset();eid.value='';nip.disabled=email.disabled=tgl.disabled=false;ft.innerText='Tambah Pegawai';bS.innerText='+ Simpan';bB.style.display='none';}
+function lp(){var st=fS.value;tL.innerHTML=db.filter(function(x){return!st||x.status_aktif===st}).map(function(x){return'<tr><td>'+x.nip+'</td><td>'+x.nama_lengkap+'</td><td>'+x.email+'</td><td>'+x.jabatan+'</td><td>'+(x.nama_dept||'-')+'</td><td>'+x.status_aktif+'</td><td>Rp '+Number(x.gaji_pokok).toLocaleString('id-ID')+'</td></tr>'}).join('');}
+function cs(){var t='NIP,Nama,Email,Jabatan,Departemen,Status,Gaji\n'+db.map(function(x){return[x.nip,'"'+x.nama_lengkap+'"',x.email,'"'+x.jabatan+'"','"'+(x.nama_dept||'-')+'"',x.status_aktif,x.gaji_pokok].join(',')}).join('\n');var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(t);a.download='Laporan.csv';a.click();}
+fA.onsubmit=async function(e){e.preventDefault();var i=eid.value,b=i?{nama_lengkap:nama.value,jabatan:jab.value,departemen_id:dept.value,status_aktif:stat.value,gaji_pokok:gaji.value}:{nip:nip.value,nama_lengkap:nama.value,email:email.value,no_telepon:telp.value,jabatan:jab.value,departemen_id:dept.value,tanggal_masuk:tgl.value,status_aktif:stat.value,gaji_pokok:gaji.value};await fetch(i?'/api/pegawai/'+i:'/api/pegawai',{method:i?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});rs();ld();};
+async function dl(i){if(confirm('Hapus data?')){await fetch('/api/pegawai/'+i,{method:'DELETE'});ld();}}
+ck();
+</script>
 </body>
 </html>
